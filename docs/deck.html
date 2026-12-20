@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Build your own tactile PincOpen fingers</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root{--y:#FFD21E;--o:#FF9D00;--ink:#0b0f19;--mut:#4b5563;--line:#e5e7eb;--soft:#f9fafb;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Source Sans 3",sans-serif;color:var(--ink);background:#fff}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;padding:56px 64px 48px;display:flex;flex-direction:column}
+.s:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px #fff3c4}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.015em;margin-bottom:22px}
+h3{font-size:19px;font-weight:700;margin-bottom:8px}
+p,li{font-size:19px;line-height:1.45;color:#1f2937}
+ul{padding-left:22px} li{margin-bottom:7px} li::marker{color:var(--o)}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 3px}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;font-size:13px;color:#9ca3af}
+.row{display:flex;gap:28px;flex:1;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:18px 20px}
+.img{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.img img{width:100%;height:100%;object-fit:cover}
+.img.fit img{object-fit:contain}
+.img[style*="flex:none"] img{height:auto}
+.cap{font-size:13px;color:var(--mut);margin-top:-6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff7d6;border:1px solid #fde68a;color:#92400e;margin-right:6px}
+.tag.g{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.tag.b{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:32px;height:32px;border-radius:9px;background:var(--y);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step p{font-size:18px}
+code,.mono{font-family:"DejaVu Sans Mono",monospace;font-size:15px;background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:14px;line-height:1.5;background:#0b0f19;color:#e5e7eb;border-radius:12px;padding:16px 18px;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:16.5px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td.q{width:58px;font-weight:700;text-align:center}
+.warn{border-left:5px solid var(--o);background:#fff7ed;border-radius:10px;padding:12px 16px;font-size:16.5px;line-height:1.45}
+a{color:#1d4ed8;text-decoration:none}
+.cover{background:radial-gradient(1200px 600px at 85% 20%,#fff6cc 0,#fff 60%)}
+.pipe{display:flex;gap:10px;align-items:stretch}
+.pipe .card{flex:1;padding:12px 14px}
+.pipe .card h3{font-size:16px;margin-bottom:4px}
+.pipe .card p{font-size:14.5px;line-height:1.35}
+.arrow{align-self:center;color:var(--o);font-weight:800;font-size:22px}
+.big{font-size:46px;font-weight:800;letter-spacing:-.02em}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="s cover">
+  <div class="top"><span class="dot"></span>OPEN HARDWARE GUIDE · LEROBOT ECOSYSTEM</div>
+  <div class="row">
+    <div class="col" style="flex:1.05;justify-content:center">
+      <h1>Build your own<br><span class="hl">tactile</span> PincOpen<br>fingers 🤗</h1>
+      <p style="font-size:22px;margin-top:10px">eFlesh magnetic touch sensing for the Pinc'Open parallel gripper on an SO-101 arm.</p>
+      <div style="margin-top:14px"><span class="tag">3D printed</span><span class="tag g">15 values per finger</span><span class="tag b">LeRobot-ready data</span></div>
+      <div style="margin-top:auto;font-size:17px;line-height:1.6">
+        <b>Owen Oliver</b> · <a href="https://owenoliver.io">owenoliver.io</a><br>
+        Code + CAD: <a href="https://github.com/ImpurestTadpole/pincopen-tactile">github.com/ImpurestTadpole/pincopen-tactile</a>
+      </div>
+    </div>
+    <div class="col" style="flex:1.2">
+      <div class="img fit" style="background:#fff;border:none"><img src="img/lattice_cut.png"></div>
+      <div class="cap" style="text-align:right">Cutaway: TPU lattice, magnet pockets and textured skin on the PET-GF frame.</div>
+    </div>
+  </div>
+  <div class="foot"><span>v13h · December 2026</span><span>1</span></div>
+</section>
+
+<!-- 2 what -->
+<section class="s">
+  <div class="top"><span class="dot"></span>OVERVIEW</div>
+  <h2>What you build</h2>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <div class="card"><h3>One sensing fingertip</h3>
+        <ul><li><b>Frame</b>: rigid PET-GF part. It replaces the Pinc'Open distal rod and holds the board.</li>
+        <li><b>Pad</b>: soft TPU 70A lattice with a 1.2 mm textured skin.</li>
+        <li><b>4 magnets</b> (Ø5 × 2 mm) sealed inside the pad.</li>
+        <li><b>eFlesh 5X board</b>: 5 magnetometers, 15 values per sample.</li></ul></div>
+      <div class="card"><h3>How it senses</h3>
+        <p>A touch deforms the lattice. The magnets move. The board measures the change in magnetic field. A model maps this to contact, force and slip.</p></div>
+    </div>
+    <div class="col" style="flex:1.25">
+      <div class="row" style="gap:14px">
+        <div class="img"><img src="img/ph_pad.jpg"></div>
+        <div class="img"><img src="img/ph_gripper.jpg"></div>
+      </div>
+      <div class="cap">Left: printed pad. Right: gripper with the MCU tray on an SO-101.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>2</span></div>
+</section>
+
+<!-- 3 why -->
+<section class="s">
+  <div class="top"><span class="dot"></span>MOTIVATION</div>
+  <h2>Why touch, and not only motor current?</h2>
+  <div class="row" style="align-items:center">
+    <div class="col">
+      <div class="card"><h3>Motor current tells you</h3><ul><li>Total grip force, roughly.</li><li>That the jaws stopped on something.</li></ul></div>
+      <div class="card"><h3>Touch also tells you</h3><ul>
+        <li><b>Where</b> the contact is on each finger.</li>
+        <li><b>Slip</b> and shear, before the object drops.</li>
+        <li><b>Light contact</b> on fragile items (cups, fruit).</li>
+        <li>Grasp state when cameras are <b>occluded</b>.</li></ul></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Reference numbers (eFlesh paper)</h3>
+        <p style="margin-bottom:12px">Contact location error <b>0.5 mm</b>. Normal force error <b>0.27 N</b>. Shear force error <b>0.12 N</b>.</p>
+        <p style="font-size:16px;color:var(--mut)">Pattabiraman et al., NYU, 2025 (arXiv 2506.09994). These are the authors' results on their test sensor, not on this finger.</p></div>
+      <div class="warn">Test it on your task. Record with touch on and with touch zeroed. Compare success and drops. The test plan is in the repo.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>3</span></div>
+</section>
+
+<!-- 4 BOM -->
+<section class="s">
+  <div class="top"><span class="dot"></span>BILL OF MATERIALS</div>
+  <h2>Parts for one gripper (two fingers)</h2>
+  <table>
+    <tr><th>Qty</th><th>Part</th><th>Notes</th></tr>
+    <tr><td class="q">2</td><td>Frame, PET-GF (PETG also works)</td><td>Print file <code>Frame_PETGF_print_v13h</code>. No supports.</td></tr>
+    <tr><td class="q">2</td><td>Pad, TPU 70A</td><td>85A also works: about 2× stiffer, about half the signal.</td></tr>
+    <tr><td class="q">8</td><td>Neodymium magnets, Ø5 × 2 mm (N52)</td><td>4 per finger. Same pole toward the board.</td></tr>
+    <tr><td class="q">2</td><td>eFlesh 5X magnetometer board</td><td>19.95 mm wide. Stock boards share I2C addresses: one bus per board.</td></tr>
+    <tr><td class="q">1</td><td>Adafruit QT Py RP2040</td><td>Reads both fingers. One USB-C per gripper.</td></tr>
+    <tr><td class="q">1</td><td>Adafruit 5961 STEMMA QT / JST SH breakout</td><td>Gives the second I2C bus a JST SH socket.</td></tr>
+    <tr><td class="q">2</td><td>JST SH 4-pin cables</td><td>Use cables longer than 50 mm to reach the tray.</td></tr>
+    <tr><td class="q">1</td><td>MCU tray + lid (PETG / PET-GF)</td><td>2× M2.5 screws to the Pinc'Open body.</td></tr>
+    <tr><td class="q">1</td><td>Right-angle USB-C cable</td><td>Keeps the plug clear of the SO-101 wrist motor.</td></tr>
+    <tr><td class="q">–</td><td>Flexible glue, 4 short wires</td><td>Glue the pad heel. Wires: 3V, GND, SDA, SCL.</td></tr>
+  </table>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>4</span></div>
+</section>
+
+<!-- 5 CAD -->
+<section class="s">
+  <div class="top"><span class="dot"></span>CAD</div>
+  <h2>Two printed parts per finger</h2>
+  <div class="row">
+    <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/frame_top_c.png"></div><div class="cap"><b>Frame, top.</b> Three dovetail keys hold the pad. All keys run the full width.</div></div>
+    <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/frame_under_c.png"></div><div class="cap"><b>Frame, below.</b> Board slot 20.45 mm wide, with snap bumps and a JST exit.</div></div>
+    <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/pad_xray_c.png"></div><div class="cap"><b>Pad (x-ray).</b> Four Ø5.00 mm magnet pockets over the five sensor chips.</div></div>
+  </div>
+  <div class="row" style="flex:none;gap:14px;margin-top:6px;align-items:center">
+    <div class="img fit" style="background:#e4e4e6;flex:none;width:300px"><img src="img/finger_side_c.png"></div>
+    <div class="img fit" style="background:#e4e4e6;flex:none;width:300px"><img src="img/finger_iso_c.png"></div>
+    <p style="font-size:17px;flex:1">Assembled finger, side and iso view. It bolts to the Pinc'Open linkage in place of the stock distal rod.</p>
+  </div>
+  <p style="margin-top:10px;font-size:17px">The SolidWorks models are parametric (<code>.SLDPRT</code>, <code>.SLDASM</code>). STEP files are included for other CAD tools.</p>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>5</span></div>
+</section>
+
+<!-- 6 lattice pipeline -->
+<section class="s">
+  <div class="top"><span class="dot"></span>LATTICE GENERATION</div>
+  <h2>From a solid pad to a soft sensor</h2>
+  <div class="pipe">
+    <div class="card"><h3>1 · gen.py</h3><p>eFlesh cut-cell lattice fills the pad volume. Cell size 8 mm. Beam parameters 0.0007–0.0014.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>2 · envelope.py</h3><p>1.2 mm bond layer to the frame and 0.6 mm side skin.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>3 · stage1.py</h3><p>Lattice ∩ pad. Adds shells around the magnet pockets.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>4 · stage2.py</h3><p>1.2 mm top skin, 213 grip studs, vents, exact Ø5.00 pockets.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>5 · fit.py</h3><p>Subtracts the frame. Checks clash, keys, board and JST clearance.</p></div>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <div class="col" style="flex:1.3"><div class="img fit" style="border:none"><img src="img/lattice_cut.png"></div></div>
+    <div class="col" style="flex:1;justify-content:center">
+      <pre>git clone --recurse-submodules \
+  github.com/notvenky/eFlesh
+# then, from this repo:
+python gen.py      # lattice
+python envelope.py # bond + skin
+python stage1.py
+python stage2.py
+python fit.py      # checks</pre>
+      <p style="font-size:16px;color:var(--mut)">Change the cell size to tune stiffness. Bigger cells or thinner beams give a softer pad.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>6</span></div>
+</section>
+
+<!-- 7 print -->
+<section class="s">
+  <div class="top"><span class="dot"></span>PRINTING</div>
+  <h2>Print the frame and the pad</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3>Frame · PET-GF</h3><ul>
+        <li>Open the 3MF. The orientation is set.</li>
+        <li>No supports needed (v13h).</li>
+        <li>Check the board slot: the 5X board must slide in with light force.</li></ul></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Pad · TPU 70A</h3><ul>
+        <li>Print slowly; dry the TPU first.</li>
+        <li>Add a <b>pause at Z 15.80 mm</b>. The pockets are open at this height.</li>
+        <li>Press in 4 magnets. <b>All the same pole up.</b></li>
+        <li>Resume. The skin seals the magnets.</li></ul></div>
+    </div>
+    <div class="col" style="flex:.8"><div class="img"><img src="img/ph_pad2.jpg"></div><div class="cap">Printed pad, textured grip face.</div></div>
+  </div>
+  <div class="warn" style="margin-top:16px">Mark one pole of a magnet stack before you start. A flipped magnet gives a weak, odd signal and you cannot fix it after the print.</div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>7</span></div>
+</section>
+
+<!-- 8 assembly -->
+<section class="s">
+  <div class="top"><span class="dot"></span>ASSEMBLY</div>
+  <h2>Assemble one finger</h2>
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:1">
+      <div class="step"><div class="n">1</div><p>Slide the 5X board into the frame slot, sensor side toward the pad. Push it past the snap bumps.</p></div>
+      <div class="step"><div class="n">2</div><p>Plug in the JST SH cable. Route it out of the rear exit.</p></div>
+      <div class="step"><div class="n">3</div><p>Add a thin line of flexible glue on the heel faces.</p></div>
+      <div class="step"><div class="n">4</div><p>Slide the pad on from the side, along the dovetails, until it is flush.</p></div>
+      <div class="step"><div class="n">5</div><p>Bolt the finger to the Pinc'Open linkage, the same as the stock distal rod.</p></div>
+    </div>
+    <div class="col" style="flex:1.3">
+      <div class="row" style="gap:14px">
+        <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/finger_slide_c.png"></div><div class="cap">Pad slides on along the width.</div></div>
+        <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/finger_xray_c.png"></div><div class="cap">Assembled: magnets over the board.</div></div>
+      </div>
+      <div class="warn">Test the slide before you glue. The pad must go on by hand with no tools. If it is tight, check the dovetails for stringing.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>8</span></div>
+</section>
+
+<!-- 9 electronics -->
+<section class="s">
+  <div class="top"><span class="dot"></span>ELECTRONICS</div>
+  <h2>One MCU reads both fingers</h2>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <table>
+        <tr><th>Finger</th><th>Connects to</th><th>Bus</th></tr>
+        <tr><td>Finger A</td><td>QT Py STEMMA QT socket</td><td><code>Wire1</code></td></tr>
+        <tr><td>Finger B</td><td>5961 breakout, wired to QT Py SDA/SCL pins</td><td><code>Wire</code></td></tr>
+      </table>
+      <div class="card" style="margin-top:6px"><h3>Breakout wiring (4 wires)</h3>
+        <p>3V → VIN · GND → GND · SDA → SDA · SCL → SCL</p></div>
+      <div class="warn">Use <b>3V</b>, not 5V. Two stock 5X boards on one bus clash, because they have the same addresses.</div>
+    </div>
+    <div class="col" style="flex:1.1">
+      <div class="row" style="gap:14px">
+        <div class="img"><img src="img/ph_boards.jpg"></div>
+        <div class="img"><img src="img/ph_wired.jpg"></div>
+      </div>
+      <div class="cap">QT Py RP2040 + Adafruit 5961, wired back to back.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>9</span></div>
+</section>
+
+<!-- 10 tray -->
+<section class="s">
+  <div class="top"><span class="dot"></span>MCU HOUSING</div>
+  <h2>Tray and snap-on lid</h2>
+  <div class="row">
+    <div class="col" style="flex:.9">
+      <ul>
+        <li>The boards go in from below, components down. Hooks hold them.</li>
+        <li>A 3 mm cavity holds the wires.</li>
+        <li>Two M2.5 screws fix the tray to the Pinc'Open body.</li>
+        <li>The lid snaps over beads. No screws.</li>
+        <li>The pod sits away from the wrist motor. Use a <b>right-angle USB-C</b> plug.</li>
+      </ul>
+      <p style="font-size:16px;color:var(--mut);margin-top:8px">Parametric source: <code>mcu_tray_v3.py</code>, <code>mcu_lid_v3.py</code> (cadquery).</p>
+    </div>
+    <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/tray_exploded_c.png"></div><div class="cap">Tray and lid, exploded. The lid snaps on from below.</div></div>
+    <div class="col"><div class="img"><img src="img/ph_tray.jpg"></div><div class="cap">Fitted, with a right-angle USB-C.</div></div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>10</span></div>
+</section>
+
+<!-- 11 software -->
+<section class="s">
+  <div class="top"><span class="dot"></span>SOFTWARE · LEROBOT</div>
+  <h2>Getting touch into a LeRobot dataset</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3><span class="tag g">Works now</span></h3><ul>
+        <li>One finger: eFlesh <code>5X_eflesh_stream</code> sketch streams 15 values over USB.</li></ul></div>
+      <div class="card"><h3><span class="tag">In progress</span></h3><ul>
+        <li>Two-bus firmware: both fingers on one QT Py.</li>
+        <li><code>TactileReader</code>: a background thread per port.</li>
+        <li>New observation keys, default off.</li>
+        <li>Tare at episode start and subtract a gripper-position baseline.</li></ul></div>
+    </div>
+    <div class="col">
+      <pre># planned robot config
+tactile:
+  enabled: false
+  left_port:  /dev/ob15_tactile_left
+  right_port: /dev/ob15_tactile_right
+  max_age_s:  0.05
+
+# new dataset features (float32, shape 15)
+observation.tactile.left   # chip{0-4}_{x,y,z}
+observation.tactile.right
+observation.tactile.valid  # mask for old data</pre>
+      <p style="font-size:16px;color:var(--mut)">Raw values go in the dataset. Tare and normalisation happen in a processor step, so old datasets still load.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>11</span></div>
+</section>
+
+<!-- 12 testing -->
+<section class="s">
+  <div class="top"><span class="dot"></span>TESTING</div>
+  <h2>Test plan: prove it helps</h2>
+  <div class="row">
+    <div class="col">
+      <div class="step"><div class="n">1</div><p><b>Bench.</b> Rate ≥ 100 Hz. Light touch &gt; 10× noise. No clipping on a hard press.</p></div>
+      <div class="step"><div class="n">2</div><p><b>On the gripper.</b> Sweep open/closed with no object. Fit a baseline. Residual &lt; 20 % of a light grasp.</p></div>
+      <div class="step"><div class="n">3</div><p><b>LeRobot.</b> Lag ≤ 1 frame at 30 fps. Control rate unchanged.</p></div>
+      <div class="step"><div class="n">4</div><p><b>Offline check.</b> Touch-only "object in hand" classifier ≥ 90 %.</p></div>
+      <div class="step"><div class="n">5</div><p><b>Policy A/B.</b> Same data, touch on vs zeroed. 20 trials each.</p></div>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="card"><h3>Good tasks for the A/B test</h3><ul>
+        <li>Block pass with wrist cameras masked.</li>
+        <li>Grasp a paper cup without crushing it.</li>
+        <li>Pick from a box the head camera cannot see.</li></ul>
+        <p style="margin-top:10px;font-size:16px;color:var(--mut)">Results will be posted on owenoliver.io as each stage passes.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>12</span></div>
+</section>
+
+<!-- 13 lessons -->
+<section class="s">
+  <div class="top"><span class="dot"></span>DESIGN NOTES</div>
+  <h2>What I learned on the way to v13h</h2>
+  <div class="row" style="flex:none">
+    <div class="col"><div class="card"><h3>Mechanics</h3><ul>
+      <li>Slide-on dovetails along the width let you print the pad and frame apart and still assemble them.</li>
+      <li>Glue on the heel works well. The third dovetail is optional.</li>
+      <li>A rigid tip spine fought the slide-on assembly. v13h removes it.</li></ul></div></div>
+    <div class="col"><div class="card"><h3>Sensing</h3><ul>
+      <li>Keep ≥ 2.5 mm of lattice under the magnet pockets.</li>
+      <li>Thin TPU over the tip magnet (≈2.25 mm) is a wear point. Check it.</li>
+      <li>Softer pad = more signal. 70A gives about 2× the signal of 85A.</li></ul></div></div>
+    <div class="col"><div class="card"><h3>Fit</h3><ul>
+      <li>Measure your board. Mine was 19.95 mm; the slot is 20.45 mm.</li>
+      <li>Leave room for the SO-101 wrist when you place the MCU.</li>
+      <li>One USB-C per gripper keeps cabling simple.</li></ul></div></div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:18px">
+    <div class="card" style="flex:1"><div class="big">13</div><p>design versions of the finger</p></div>
+    <div class="card" style="flex:1"><div class="big">0 mm³</div><p>pad/frame clash in the print files</p></div>
+    <div class="card" style="flex:1"><div class="big">Ø5.00</div><p>mm magnet pockets, checked each version</p></div>
+    <div class="card" style="flex:1"><div class="big">213</div><p>grip studs on the skin</p></div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>13</span></div>
+</section>
+
+<!-- 14 credits -->
+<section class="s cover">
+  <div class="top"><span class="dot"></span>LINKS AND CREDITS</div>
+  <h2>Build one, share your data 🤗</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3>This project</h3>
+        <p>Code, CAD, print files and test plan:<br><a href="https://github.com/ImpurestTadpole/pincopen-tactile"><b>github.com/ImpurestTadpole/pincopen-tactile</b></a></p>
+        <p style="margin-top:8px">Write-up and results: <a href="https://owenoliver.io"><b>owenoliver.io</b></a></p></div>
+      <div class="card"><h3>Licence</h3><p style="font-size:17px">The finger and tray are derived from Pinc'Open, so the hardware is shared under <b>CC BY-SA 4.0</b>. See each upstream project for its own licence.</p></div>
+    </div>
+    <div class="col">
+      <div class="card" style="flex:1"><h3>Built on</h3><ul style="font-size:17px">
+        <li><b>Pinc'Open</b> gripper, Pollen Robotics — <a href="https://github.com/pollen-robotics/PincOpen">github.com/pollen-robotics/PincOpen</a></li>
+        <li><b>eFlesh</b>, NYU (Pattabiraman, Huang, Panozzo, Zorin, Pinto, Bhirangi) — <a href="https://github.com/notvenky/eFlesh">github.com/notvenky/eFlesh</a></li>
+        <li><b>AnySkin / ReSkin</b> magnetic skin work, which eFlesh builds on.</li>
+        <li><b>LeRobot</b>, Hugging Face — <a href="https://github.com/huggingface/lerobot">github.com/huggingface/lerobot</a></li>
+        <li><b>SO-101</b> arm, TheRobotStudio + Hugging Face.</li></ul>
+        <p style="font-size:14px;color:var(--mut);margin-top:8px">Independent community project. Not made or endorsed by Hugging Face, Pollen Robotics or NYU.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Owen Oliver · owenoliver.io</span><span>14</span></div>
+</section>
+</body></html>

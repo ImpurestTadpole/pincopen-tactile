@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+~$*
+lattice/*_wn.stl
+lattice/*_s.stl
+lattice/latt_*
+lattice/envelope*.stl
+lattice/crease_void.stl
+lattice/stage1.stl
+lattice/soft_v13_pad_v10coords.stl
+lattice/pad_print.stl
+lattice/in_shift.obj
+lattice/data.json
