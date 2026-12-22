@@ -66,7 +66,7 @@ a{color:#1d4ed8;text-decoration:none}
       <div class="cap" style="text-align:right">Cutaway: TPU lattice, magnet pockets and textured skin on the PET-GF frame.</div>
     </div>
   </div>
-  <div class="foot"><span>v13h · December 2026</span><span>1</span></div>
+  <div class="foot"><span>v13h · December 2026 · rev 2</span><span>1</span></div>
 </section>
 
 <!-- 2 what -->
@@ -198,7 +198,7 @@ python fit.py      # checks</pre>
       <div class="card"><h3>Pad · TPU 70A</h3><ul>
         <li>Print slowly; dry the TPU first.</li>
         <li>Add a <b>pause at Z 15.80 mm</b>. The pockets are open at this height.</li>
-        <li>Press in 4 magnets. <b>All the same pole up.</b></li>
+        <li>Press in 4 magnets. <b>All the same pole up.</b> See the assembly guide.</li>
         <li>Resume. The skin seals the magnets.</li></ul></div>
     </div>
     <div class="col" style="flex:.8"><div class="img"><img src="img/ph_pad2.jpg"></div><div class="cap">Printed pad, textured grip face.</div></div>
@@ -207,27 +207,75 @@ python fit.py      # checks</pre>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>7</span></div>
 </section>
 
-<!-- 8 assembly -->
+<!-- 8a overview -->
 <section class="s">
-  <div class="top"><span class="dot"></span>ASSEMBLY</div>
-  <h2>Assemble one finger</h2>
-  <div class="row" style="align-items:center">
-    <div class="col" style="flex:1">
-      <div class="step"><div class="n">1</div><p>Slide the 5X board into the frame slot, sensor side toward the pad. Push it past the snap bumps.</p></div>
-      <div class="step"><div class="n">2</div><p>Plug in the JST SH cable. Route it out of the rear exit.</p></div>
-      <div class="step"><div class="n">3</div><p>Add a thin line of flexible glue on the heel faces.</p></div>
-      <div class="step"><div class="n">4</div><p>Slide the pad on from the side, along the dovetails, until it is flush.</p></div>
-      <div class="step"><div class="n">5</div><p>Bolt the finger to the Pinc'Open linkage, the same as the stock distal rod.</p></div>
-    </div>
-    <div class="col" style="flex:1.3">
-      <div class="row" style="gap:14px">
-        <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/finger_slide_c.png"></div><div class="cap">Pad slides on along the width.</div></div>
-        <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/finger_xray_c.png"></div><div class="cap">Assembled: magnets over the board.</div></div>
-      </div>
-      <div class="warn">Test the slide before you glue. The pad must go on by hand with no tools. If it is tight, check the dovetails for stringing.</div>
-    </div>
+  <div class="top"><span class="dot"></span>ASSEMBLY GUIDE · 1 OF 4</div>
+  <h2>What goes where</h2>
+  <div class="row">
+    <div class="col" style="flex:1.15"><div class="img fit" style="background:#fafafa"><img src="img/01_exploded.png"></div><div class="cap">Exploded: pad (orange, lattice not shown), 4 magnets, frame (dark), 5X board (green), JST plug.</div></div>
+    <div class="col" style="flex:1"><div class="img fit" style="background:#fafafa"><img src="img/06_section.png"></div><div class="cap">Centre section: magnets sealed in the pad, above the board in its slot.</div></div>
+  </div>
+  <div class="row" style="flex:none;margin-top:14px;gap:14px">
+    <div class="card" style="flex:1;padding:12px 16px"><p style="font-size:16.5px"><b>Order:</b> print frame → print pad with magnets → fit board → test → fit pad.</p></div>
+    <div class="card" style="flex:1;padding:12px 16px"><p style="font-size:16.5px"><b>Tools:</b> plastic tweezers, marker, flexible glue, small file, laptop with the stream sketch.</p></div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>8</span></div>
+</section>
+
+<!-- 8b magnets -->
+<section class="s">
+  <div class="top"><span class="dot"></span>ASSEMBLY GUIDE · 2 OF 4</div>
+  <h2>Put the magnets in the pad</h2>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <div class="step"><div class="n">1</div><p><b>Mark the poles.</b> Stack the 4 magnets. Mark the top face of the stack. All marked faces point the same way.</p></div>
+      <div class="step"><div class="n">2</div><p><b>Add the pause.</b> In the slicer, add a pause at <b>Z 15.80 mm</b>. Check in the preview that the 4 pockets are open at that layer.</p></div>
+      <div class="step"><div class="n">3</div><p><b>Insert.</b> At the pause, drop each magnet in a pocket, <b>marked face up</b>. Use plastic tweezers. Steel tools pull the magnets out.</p></div>
+      <div class="step"><div class="n">4</div><p><b>Check flush.</b> Each magnet must sit at or below the top layer. A magnet that sticks up can hit the nozzle.</p></div>
+      <div class="step"><div class="n">5</div><p><b>Test, then resume.</b> Hold one loose magnet over each pocket. All 4 must act the same (all pull or all push). The skin then seals them.</p></div>
+    </div>
+    <div class="col" style="flex:1"><div class="img fit" style="background:#fafafa"><img src="img/02_magnets_paused_print.png"></div><div class="cap">The pad at the Z 15.80 pause: 4 open Ø5.00 pockets. (Lattice not shown; the real pad is the lattice print file.)</div>
+      <div class="warn">You cannot fix a flipped magnet after the print. Do the step 5 test every time.</div></div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>9</span></div>
+</section>
+
+<!-- 8c pcb -->
+<section class="s">
+  <div class="top"><span class="dot"></span>ASSEMBLY GUIDE · 3 OF 4</div>
+  <h2>Fit the PCB in the frame</h2>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <div class="step"><div class="n">1</div><p><b>Measure the board.</b> It must be 19.95 mm wide or less. The slot is 20.45 mm.</p></div>
+      <div class="step"><div class="n">2</div><p><b>Chips up.</b> The 5 magnetometer chips face up, toward the magnets.</p></div>
+      <div class="step"><div class="n">3</div><p><b>Slide in from the rear.</b> Keep the board edges in the two side grooves. Push it past the snap bumps until it stops. Do not force it. If it is too tight, file the bumps a little.</p></div>
+      <div class="step"><div class="n">4</div><p><b>Plug the cable.</b> Push the JST SH plug into the board socket. Route the cable out of the rear exit.</p></div>
+      <div class="step"><div class="n">5</div><p><b>Test now.</b> Run the stream sketch. Move a magnet over each chip. All 15 values must change.</p></div>
+    </div>
+    <div class="col" style="flex:1"><div class="img fit" style="background:#fafafa"><img src="img/03_board_into_frame.png"></div><div class="cap">The board half in, from the rear. The plug goes in last.</div>
+      <div class="warn">Test before you glue the pad. After that, the board is hard to remove.</div></div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>10</span></div>
+</section>
+
+<!-- 8d pad -->
+<section class="s">
+  <div class="top"><span class="dot"></span>ASSEMBLY GUIDE · 4 OF 4</div>
+  <h2>Fit the pad and close the finger</h2>
+  <div class="row">
+    <div class="col" style="flex:.9">
+      <div class="step"><div class="n">1</div><p><b>Dry fit.</b> Slide the pad on from the side, along the dovetails. It must go on by hand. Remove any stringing from the dovetails.</p></div>
+      <div class="step"><div class="n">2</div><p><b>Glue.</b> Slide it off. Put a thin line of flexible glue on the heel faces only.</p></div>
+      <div class="step"><div class="n">3</div><p><b>Slide home.</b> Slide the pad on until it is flush on both sides. Let the glue cure as its label says.</p></div>
+      <div class="step"><div class="n">4</div><p><b>Fit to the gripper.</b> Bolt the finger to the Pinc'Open linkage, the same as the stock distal rod.</p></div>
+      <div class="step"><div class="n">5</div><p><b>Final test.</b> Press the pad. The readings must change, then return near zero when you let go.</p></div>
+    </div>
+    <div class="col" style="flex:1.1">
+      <div class="img fit" style="background:#fafafa"><img src="img/04_pad_slide_on.png"></div><div class="cap">Pad on its slide, 22 mm out.</div>
+      <div class="img fit" style="background:#fafafa"><img src="img/05_finished.png"></div><div class="cap">Finished finger.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>11</span></div>
 </section>
 
 <!-- 9 electronics -->
@@ -253,7 +301,7 @@ python fit.py      # checks</pre>
       <div class="cap">QT Py RP2040 + Adafruit 5961, wired back to back.</div>
     </div>
   </div>
-  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>9</span></div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>12</span></div>
 </section>
 
 <!-- 10 tray -->
@@ -274,7 +322,7 @@ python fit.py      # checks</pre>
     <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/tray_exploded_c.png"></div><div class="cap">Tray and lid, exploded. The lid snaps on from below.</div></div>
     <div class="col"><div class="img"><img src="img/ph_tray.jpg"></div><div class="cap">Fitted, with a right-angle USB-C.</div></div>
   </div>
-  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>10</span></div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>13</span></div>
 </section>
 
 <!-- 11 software -->
@@ -306,7 +354,7 @@ observation.tactile.valid  # mask for old data</pre>
       <p style="font-size:16px;color:var(--mut)">Raw values go in the dataset. Tare and normalisation happen in a processor step, so old datasets still load.</p>
     </div>
   </div>
-  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>11</span></div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>14</span></div>
 </section>
 
 <!-- 12 testing -->
@@ -329,7 +377,7 @@ observation.tactile.valid  # mask for old data</pre>
         <p style="margin-top:10px;font-size:16px;color:var(--mut)">Results will be posted on owenoliver.io as each stage passes.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>12</span></div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>15</span></div>
 </section>
 
 <!-- 13 lessons -->
@@ -356,7 +404,7 @@ observation.tactile.valid  # mask for old data</pre>
     <div class="card" style="flex:1"><div class="big">Ø5.00</div><p>mm magnet pockets, checked each version</p></div>
     <div class="card" style="flex:1"><div class="big">213</div><p>grip studs on the skin</p></div>
   </div>
-  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>13</span></div>
+  <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>16</span></div>
 </section>
 
 <!-- 14 credits -->
@@ -380,6 +428,6 @@ observation.tactile.valid  # mask for old data</pre>
         <p style="font-size:14px;color:var(--mut);margin-top:8px">Independent community project. Not made or endorsed by Hugging Face, Pollen Robotics or NYU.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Owen Oliver · owenoliver.io</span><span>14</span></div>
+  <div class="foot"><span>Owen Oliver · owenoliver.io</span><span>17</span></div>
 </section>
 </body></html>

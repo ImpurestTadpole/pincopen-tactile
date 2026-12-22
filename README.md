@@ -51,11 +51,28 @@ Print two of each finger part per gripper.
 
 ## Assemble
 
-1. Slide the 5X board into the frame slot, sensor side toward the pad, past the snap bumps.
-2. Plug in the JST SH cable. Route it out of the rear exit.
-3. Put a thin line of flexible glue on the heel faces.
-4. Slide the pad on from the side, along the dovetails, until it is flush.
-5. Bolt the finger to the Pinc'Open linkage, the same as the stock distal rod.
+Full illustrated steps: build guide PDF, pages 8–11.
+
+![Exploded view](docs/img/01_exploded.png)
+
+**Magnets (during the pad print)**
+1. Stack the 4 magnets and mark the top face. All marked faces point the same way.
+2. Add a pause at Z 15.80 mm. Check that the 4 pockets are open at that layer.
+3. At the pause, drop each magnet in, marked face up, with plastic tweezers.
+4. Each magnet must sit at or below the top layer, or it can hit the nozzle.
+5. Hold a loose magnet over each pocket: all 4 must act the same. Then resume.
+
+**PCB**
+1. The board must be 19.95 mm wide or less (slot 20.45 mm).
+2. Chips up, toward the magnets. Slide it in from the rear, in the side grooves, past the snap bumps.
+3. Plug in the JST SH cable and route it out of the rear exit.
+4. Run the stream sketch and move a magnet over each chip: all 15 values must change.
+
+**Pad**
+1. Dry fit the pad along the dovetails, by hand.
+2. Glue the heel faces only (flexible glue), slide the pad on until flush, let it cure.
+3. Bolt the finger to the Pinc'Open linkage, the same as the stock distal rod.
+4. Press the pad: readings change, then return near zero.
 
 Wiring: [electronics/wiring.md](electronics/wiring.md).
 
