@@ -62,11 +62,11 @@ a{color:#1d4ed8;text-decoration:none}
       </div>
     </div>
     <div class="col" style="flex:1.2">
-      <div class="img fit" style="background:#fff;border:none"><img src="img/lattice_cut.png"></div>
-      <div class="cap" style="text-align:right">Cutaway: TPU lattice, magnet pockets and textured skin on the PET-GF frame.</div>
+      <div class="img"><img src="img/p_tray_gripper.jpg"></div>
+      <div class="cap" style="text-align:right">Two tactile fingers and the MCU tray on a Pinc'Open gripper.</div>
     </div>
   </div>
-  <div class="foot"><span>v13h · December 2026 · rev 2</span><span>1</span></div>
+  <div class="foot"><span>v13h · December 2026 · rev 3</span><span>1</span></div>
 </section>
 
 <!-- 2 what -->
@@ -85,10 +85,10 @@ a{color:#1d4ed8;text-decoration:none}
     </div>
     <div class="col" style="flex:1.25">
       <div class="row" style="gap:14px">
-        <div class="img"><img src="img/ph_pad.jpg"></div>
-        <div class="img"><img src="img/ph_gripper.jpg"></div>
+        <div class="img"><img src="img/p_finger.jpg"></div>
+        <div class="img"><img src="img/p_gripper.jpg"></div>
       </div>
-      <div class="cap">Left: printed pad. Right: gripper with the MCU tray on an SO-101.</div>
+      <div class="cap">Left: one finished finger. Right: both fingers on the gripper.</div>
     </div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>2</span></div>
@@ -201,7 +201,7 @@ python fit.py      # checks</pre>
         <li>Press in 4 magnets. <b>All the same pole up.</b> See the assembly guide.</li>
         <li>Resume. The skin seals the magnets.</li></ul></div>
     </div>
-    <div class="col" style="flex:.8"><div class="img"><img src="img/ph_pad2.jpg"></div><div class="cap">Printed pad, textured grip face.</div></div>
+    <div class="col" style="flex:.8"><div class="img"><img src="img/p_pad.jpg"></div><div class="cap">Printed pad, textured grip face.</div></div>
   </div>
   <div class="warn" style="margin-top:16px">Mark one pole of a magnet stack before you start. A flipped magnet gives a weak, odd signal and you cannot fix it after the print.</div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>7</span></div>
@@ -250,10 +250,10 @@ python fit.py      # checks</pre>
       <div class="step"><div class="n">2</div><p><b>Chips up.</b> The 5 magnetometer chips face up, toward the magnets.</p></div>
       <div class="step"><div class="n">3</div><p><b>Slide in from the rear.</b> Keep the board edges in the two side grooves. Push it past the snap bumps until it stops. Do not force it. If it is too tight, file the bumps a little.</p></div>
       <div class="step"><div class="n">4</div><p><b>Plug the cable.</b> Push the JST SH plug into the board socket. Route the cable out of the rear exit.</p></div>
-      <div class="step"><div class="n">5</div><p><b>Test now.</b> Run the stream sketch. Move a magnet over each chip. All 15 values must change.</p></div>
+      <div class="step"><div class="n">5</div><p><b>Test now, before you glue the pad.</b> Run the stream sketch. Move a magnet over each chip. All 15 values must change.</p></div>
     </div>
-    <div class="col" style="flex:1"><div class="img fit" style="background:#fafafa"><img src="img/03_board_into_frame.png"></div><div class="cap">The board half in, from the rear. The plug goes in last.</div>
-      <div class="warn">Test before you glue the pad. After that, the board is hard to remove.</div></div>
+    <div class="col" style="flex:1"><div class="row" style="gap:12px"><div class="img"><img src="img/p_board_in.jpg"></div><div class="img"><img src="img/p_board_rear.jpg"></div></div><div class="cap">The 5X board going in from the rear (left), and seated with its socket at the rear exit (right).</div>
+      <div class="img fit" style="background:#fafafa"><img src="img/03_board_into_frame.png"></div><div class="cap">CAD: board half in. The plug goes in last.</div></div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>10</span></div>
 </section>
@@ -272,7 +272,7 @@ python fit.py      # checks</pre>
     </div>
     <div class="col" style="flex:1.1">
       <div class="img fit" style="background:#fafafa"><img src="img/04_pad_slide_on.png"></div><div class="cap">Pad on its slide, 22 mm out.</div>
-      <div class="img fit" style="background:#fafafa"><img src="img/05_finished.png"></div><div class="cap">Finished finger.</div>
+      <div class="img"><img src="img/p_finger.jpg"></div><div class="cap">Finished finger on the gripper.</div>
     </div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>11</span></div>
@@ -295,10 +295,10 @@ python fit.py      # checks</pre>
     </div>
     <div class="col" style="flex:1.1">
       <div class="row" style="gap:14px">
-        <div class="img"><img src="img/ph_boards.jpg"></div>
-        <div class="img"><img src="img/ph_wired.jpg"></div>
+        <div class="img"><img src="img/p_boards.jpg"></div>
+        <div class="img"><img src="img/p_tray_close.jpg"></div>
       </div>
-      <div class="cap">QT Py RP2040 + Adafruit 5961, wired back to back.</div>
+      <div class="cap">Left: QT Py RP2040 + Adafruit 5961, wired. Right: both in the tray, right-angle USB-C fitted.</div>
     </div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>12</span></div>
@@ -320,7 +320,7 @@ python fit.py      # checks</pre>
       <p style="font-size:16px;color:var(--mut);margin-top:8px">Parametric source: <code>mcu_tray_v3.py</code>, <code>mcu_lid_v3.py</code> (cadquery).</p>
     </div>
     <div class="col"><div class="img fit" style="background:#e4e4e6;flex:none"><img src="img/tray_exploded_c.png"></div><div class="cap">Tray and lid, exploded. The lid snaps on from below.</div></div>
-    <div class="col"><div class="img"><img src="img/ph_tray.jpg"></div><div class="cap">Fitted, with a right-angle USB-C.</div></div>
+    <div class="col"><div class="img"><img src="img/p_tray_gripper.jpg"></div><div class="cap">Fitted, with a right-angle USB-C.</div></div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>13</span></div>
 </section>
@@ -399,9 +399,8 @@ observation.tactile.valid  # mask for old data</pre>
       <li>One USB-C per gripper keeps cabling simple.</li></ul></div></div>
   </div>
   <div style="display:flex;gap:16px;margin-top:18px">
-    <div class="card" style="flex:1"><div class="big">13</div><p>design versions of the finger</p></div>
-    <div class="card" style="flex:1"><div class="big">0 mm³</div><p>pad/frame clash in the print files</p></div>
-    <div class="card" style="flex:1"><div class="big">Ø5.00</div><p>mm magnet pockets, checked each version</p></div>
+    <div class="card" style="flex:1"><div class="big">13</div><p>design versions. The photo shows v1, v2 and other early pads.</p></div>
+    <div class="img" style="flex:2;height:150px"><img src="img/p_versions.jpg" style="object-position:50% 70%"></div>
     <div class="card" style="flex:1"><div class="big">213</div><p>grip studs on the skin</p></div>
   </div>
   <div class="foot"><span>Build your own tactile PincOpen fingers</span><span>16</span></div>

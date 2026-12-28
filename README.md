@@ -2,7 +2,11 @@
 
 eFlesh magnetic touch sensing for the [Pinc'Open](https://github.com/pollen-robotics/PincOpen) parallel gripper on an SO-101 arm. Built for data collection with [LeRobot](https://github.com/huggingface/lerobot).
 
-![Cutaway of the finger](docs/img/lattice_cut.png)
+| | |
+|---|---|
+| ![Tactile fingers and MCU tray on a Pinc'Open gripper](docs/photos/tray_gripper.jpg) | ![One finished finger](docs/photos/finger.jpg) |
+
+![Cutaway of the finger: lattice, magnet pockets, frame](docs/img/lattice_cut.png)
 
 Each finger has:
 
@@ -63,6 +67,11 @@ Full illustrated steps: build guide PDF, pages 8–11.
 5. Hold a loose magnet over each pocket: all 4 must act the same. Then resume.
 
 **PCB**
+
+| | |
+|---|---|
+| ![5X board going into the frame from the rear](docs/photos/board_in.jpg) | ![Board seated, socket at the rear exit](docs/photos/board_rear.jpg) |
+
 1. The board must be 19.95 mm wide or less (slot 20.45 mm).
 2. Chips up, toward the magnets. Slide it in from the rear, in the side grooves, past the snap bumps.
 3. Plug in the JST SH cable and route it out of the rear exit.
@@ -75,6 +84,12 @@ Full illustrated steps: build guide PDF, pages 8–11.
 4. Press the pad: readings change, then return near zero.
 
 Wiring: [electronics/wiring.md](electronics/wiring.md).
+
+| | |
+|---|---|
+| ![QT Py RP2040 and Adafruit 5961 wired](docs/photos/boards.jpg) | ![Boards in the tray with right-angle USB-C](docs/photos/tray_close.jpg) |
+
+Parts and earlier versions: ![Frame, pads and 5X board](docs/photos/parts.jpg)
 
 ## Regenerate the lattice pad
 
